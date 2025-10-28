@@ -1,0 +1,146 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffe0f7 0%, #b7eaff 100%);
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.container {
+  background: rgba(255,255,255,0.9);
+  padding: 2.5rem 2rem 2rem 2rem;
+  border-radius: 24px;
+  box-shadow: 0 6px 32px rgba(0,0,0,0.12);
+  text-align: center;
+  max-width: 380px;
+}
+
+h1 {
+  color: #ff3e82;
+  margin-bottom: 1rem;
+  font-size: 2.2rem;
+}
+
+.wish {
+  color: #1e2a38;
+  font-size: 1.16rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.heart {
+  color: #ff3e82;
+  font-size: 1.25em;
+  vertical-align: middle;
+}
+
+button {
+  background: linear-gradient(90deg, #ffb7e3, #b7eaff);
+  color: #fff;
+  border: none;
+  padding: 0.9em 1.5em;
+  border-radius: 50px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.11);
+  transition: transform 0.14s, box-shadow 0.14s;
+  margin-bottom: 1rem;
+}
+
+button:hover, button:focus {
+  transform: scale(1.07);
+  box-shadow: 0 4px 14px rgba(255,62,130,0.12);
+}
+
+#moreWishes {
+  margin-top: 1.1rem;
+  font-size: 1.12rem;
+  color: #5682e3;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+#playSongBtn, #showStoryBtn, #hugBtn {
+  display: block;
+  margin: 0.6em auto 0.6em auto;
+  width: 80%;
+  background: linear-gradient(90deg, #ffd166 40%, #aaffec 100%);
+  color: #6a2072;
+  font-weight: 600;
+  border-radius: 40px;
+  font-size: 1rem;
+  transition: background 0.18s, color 0.18s;
+}
+#playSongBtn:hover, #showStoryBtn:hover, #hugBtn:hover {
+  background: linear-gradient(90deg, #aaffec 40%, #ffd166 100%);
+  color: #ff3e82;
+}
+
+#popupMessage {
+  position: fixed;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  min-width: 180px;
+  background: #fff6fa;
+  color: #a545d0;
+  border-radius: 22px;
+  font-size: 1.05rem;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  padding: 0.8em 1.2em;
+  box-shadow: 0 4px 24px rgba(255,62,130,0.11);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s;
+}
+#popupMessage.active {
+  opacity: 1;
+}
+
+.hug-emoji {
+  display: inline-block;
+  margin: 1.2em auto 0.4em auto;
+  font-size: 2.5rem;
+  animation: hugbounce 1.5s infinite cubic-bezier(.5,1.6,.4,1.2);
+}
+@keyframes hugbounce {
+  0% { transform: scale(1) translateY(0); }
+  35% { transform: scale(1.18) translateY(-8px); }
+  55% { transform: scale(0.95) translateY(0); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+}
+
+.decorations {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 500px) {
+  .container {
+    max-width: 94vw;
+    padding: 1.2rem 0.6rem 1.2rem 0.6rem;
+  }
+  h1 {
+    font-size: 1.25rem;
+  }
+  .wish {
+    font-size: 1rem;
+  }
+  #moreWishes {
+    font-size: 0.95rem;
+  }
+}
